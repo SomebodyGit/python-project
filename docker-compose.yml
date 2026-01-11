@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  places-bot:
+    build: .
+    container_name: places-bot
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import sqlite3; sqlite3.connect('/app/data/places_bot.db')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
